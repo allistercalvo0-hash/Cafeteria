@@ -9,6 +9,10 @@
 #include "Arbol.h"
 using namespace std;
 
+// ============================================================
+// Funciones auxiliares de lectura con validacion
+// ============================================================
+
 int leerEntero(const string& mensaje) {
     int valor;
     cout << mensaje;
@@ -20,6 +24,7 @@ int leerEntero(const string& mensaje) {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     return valor;
 }
+
 
 double leerDouble(const string& mensaje) {
     double valor;
@@ -33,28 +38,56 @@ double leerDouble(const string& mensaje) {
     return valor;
 }
 
+// ============================================================
+// Gestion de productos (arreglo dinamico + arbol binario)
+// ============================================================
 
 void agregarProducto(ArregloProductos& productos, ArbolProductos& arbol,
     PilaHistorial& historial) {
     Producto p;
+
     p.codigo = leerEntero("Codigo: ");
+    if (p.codigo <= 0) {
+        cout << "El codigo debe ser mayor que cero.\n";
+        return;
+    }
     if (productos.existeCodigo(p.codigo)) {
         cout << "Ya existe un producto con ese codigo.\n";
         return;
     }
+
     cout << "Nombre: ";
     getline(cin, p.nombre);
+    if (p.nombre.empty()) {
+        cout << "El nombre no puede estar vacio.\n";
+        return;
+    }
+
     cout << "Categoria: ";
     getline(cin, p.categoria);
+    if (p.categoria.empty()) {
+        cout << "La categoria no puede estar vacia.\n";
+        return;
+    }
+
     p.precio = leerDouble("Precio: ");
-    p.disponible = leerEntero("Disponible (1 = si, 0 = no): ") == 1;
+    if (p.precio <= 0) {
+        cout << "El precio debe ser mayor que cero.\n";
+        return;
+    }
+
+    int disponible = leerEntero("Disponible (1 = si, 0 = no): ");
+    if (disponible != 0 && disponible != 1) {
+        cout << "Disponibilidad invalida. Use 1 o 0.\n";
+        return;
+    }
+    p.disponible = (disponible == 1);
 
     productos.agregar(p);
     arbol.insertar(p);
     historial.apilar("Producto #" + to_string(p.codigo) + " agregado");
     cout << "Producto agregado.\n";
 }
-
 void mostrarProductos(const ArregloProductos& productos) {
     if (productos.obtenerCantidad() == 0) {
         cout << "No hay productos registrados.\n";
@@ -103,6 +136,7 @@ void buscarProducto(ArregloProductos& productos) {
     }
     else if (tipo == 3) {
         productos.ordenar(1);
+        cout << "(El arreglo se ordeno por codigo para la busqueda binaria)\n";
         pos = productos.busquedaBinariaPorCodigo(leerEntero("Codigo: "));
     }
     else {
@@ -139,6 +173,9 @@ void menuProductos(ArregloProductos& productos, ArbolProductos& arbol,
     } while (opcion != 0);
 }
 
+// ============================================================
+// Pedidos (cola FIFO + lista enlazada + arreglo de registro)
+// ============================================================
 
 void registrarPedido(ArregloProductos& productos, ColaPedidos& pendientes,
     ArregloPedidos& registro, PilaHistorial& historial,
@@ -180,11 +217,11 @@ void registrarPedido(ArregloProductos& productos, ColaPedidos& pendientes,
     pedido.nombreProducto = prod.nombre;
     pedido.cantidad = cantidad;
     pedido.precioUnitario = prod.precio;
-    pedido.total = cantidad * prod.precio;
+    pedido.total = cantidad * prod.precio;   
     pedido.estado = "Pendiente";
 
-    pendientes.encolar(pedido);
-    registro.agregar(pedido);
+    pendientes.encolar(pedido);             
+    registro.agregar(pedido);               
     historial.apilar("Pedido #" + to_string(pedido.numero) + " registrado");
     siguienteNumero++;
 
@@ -197,6 +234,12 @@ void verPedidosPendientes(const ColaPedidos& pendientes) {
         cout << "No hay pedidos pendientes.\n";
         return;
     }
+
+    Pedido siguiente;
+    pendientes.verFrente(siguiente);
+    cout << "Siguiente a atender: pedido #" << siguiente.numero
+        << " (" << siguiente.cliente << ")\n\n";
+
     cout << "Pedidos pendientes (el primero es el siguiente en atenderse):\n";
     pendientes.mostrar();
 }
@@ -326,6 +369,10 @@ void menuPedidosProcesados(ListaProcesados& procesados, PilaHistorial& historial
     } while (opcion != 0);
 }
 
+// ============================================================
+// Historial (pila LIFO) y arbol de productos (BST)
+// ============================================================
+
 void mostrarHistorial(const PilaHistorial& historial) {
     if (historial.estaVacia()) {
         cout << "No hay operaciones registradas.\n";
@@ -374,14 +421,17 @@ void menuArbol(const ArbolProductos& arbol) {
     } while (opcion != 0);
 }
 
+// ============================================================
+// Programa principal
+// ============================================================
 
 int main() {
-    ArregloProductos productos;
-    ArbolProductos arbol;
-    ArregloPedidos registro;
-    ColaPedidos pendientes;
-    ListaProcesados procesados;
-    PilaHistorial historial;
+    ArregloProductos productos;   
+    ArbolProductos arbol;        
+    ArregloPedidos registro;      
+    ColaPedidos pendientes;       
+    ListaProcesados procesados;   
+    PilaHistorial historial;     
     int siguienteNumero = 1;
     int opcion;
 
