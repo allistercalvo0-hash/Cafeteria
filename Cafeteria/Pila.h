@@ -10,11 +10,13 @@ struct NodoPila {
 
 class PilaHistorial {
 private:
+
     NodoPila* cima;
 
 public:
     PilaHistorial() : cima(nullptr) {}
 
+   
     ~PilaHistorial() {
         while (cima != nullptr) {
             NodoPila* temp = cima;
@@ -31,6 +33,21 @@ public:
     void apilar(const string& operacion) {
         NodoPila* nuevo = new NodoPila{ operacion, cima };
         cima = nuevo;
+    }
+
+    bool desapilar(string& operacion) {
+        if (estaVacia()) return false;
+        NodoPila* temp = cima;
+        operacion = temp->dato;
+        cima = cima->siguiente;
+        delete temp;
+        return true;
+    }
+
+    bool verCima(string& operacion) const {
+        if (estaVacia()) return false;
+        operacion = cima->dato;
+        return true;
     }
 
     void mostrar() const {
