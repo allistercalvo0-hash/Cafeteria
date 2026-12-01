@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <iomanip>
 #include <string>
 using namespace std;
 
@@ -12,7 +13,8 @@ struct Producto {
 };
 
 inline void mostrarProducto(const Producto& p) {
-    cout << "Codigo: " << p.codigo
+    cout << fixed << setprecision(0)
+        << "Codigo: " << p.codigo
         << " | " << p.nombre
         << " | " << p.categoria
         << " | CRC " << p.precio

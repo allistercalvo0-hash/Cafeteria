@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <iomanip>
 #include <string>
 using namespace std;
 
@@ -15,7 +16,8 @@ struct Pedido {
 };
 
 inline void mostrarPedido(const Pedido& p) {
-    cout << "Pedido #" << p.numero
+    cout << fixed << setprecision(0)
+        << "Pedido #" << p.numero
         << " | Cliente: " << p.cliente
         << " | " << p.cantidad << " x " << p.nombreProducto
         << " (CRC " << p.precioUnitario << ")"
