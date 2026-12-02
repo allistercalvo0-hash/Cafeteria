@@ -3,6 +3,7 @@
 #include "Pedido.h"
 using namespace std;
 
+
 struct NodoCola {
     Pedido dato;
     NodoCola* siguiente;
@@ -17,25 +18,28 @@ private:
 public:
     ColaPedidos() : frente(nullptr), ultimo(nullptr), tamano(0) {}
 
+    
     ~ColaPedidos() {
         Pedido temp;
         while (desencolar(temp)) {}
     }
 
+    
     ColaPedidos(const ColaPedidos&) = delete;
     ColaPedidos& operator=(const ColaPedidos&) = delete;
 
     bool estaVacia() const { return frente == nullptr; }
     int obtenerTamano() const { return tamano; }
 
+    
     void encolar(const Pedido& p) {
         NodoCola* nuevo = new NodoCola{ p, nullptr };
         if (estaVacia()) {
-            frente = nuevo;
+            frente = nuevo;     
             ultimo = nuevo;
         }
         else {
-            ultimo->siguiente = nuevo;
+            ultimo->siguiente = nuevo;   
             ultimo = nuevo;
         }
         tamano++;
@@ -46,7 +50,7 @@ public:
         NodoCola* temp = frente;
         p = temp->dato;
         frente = frente->siguiente;
-        if (frente == nullptr) ultimo = nullptr;
+        if (frente == nullptr) ultimo = nullptr;   
         delete temp;
         tamano--;
         return true;
@@ -67,18 +71,18 @@ public:
             actual = actual->siguiente;
         }
 
-        if (actual == nullptr) return false;
+        if (actual == nullptr) return false;   
 
         eliminado = actual->dato;
 
         if (anterior == nullptr) {
-            frente = actual->siguiente;          
+            frente = actual->siguiente;        
         }
         else {
-            anterior->siguiente = actual->siguiente;
+            anterior->siguiente = actual->siguiente;   
         }
         if (actual == ultimo) {
-            ultimo = anterior;
+            ultimo = anterior;                 
         }
 
         delete actual;
