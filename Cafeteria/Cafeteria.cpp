@@ -13,10 +13,12 @@ using namespace std;
 // Funciones auxiliares de lectura con validacion
 // ============================================================
 
-int leerEntero(const string& mensaje) {
+int leerEntero(const string& mensaje) 
+{
     int valor;
     cout << mensaje;
-    while (!(cin >> valor)) {
+    while (!(cin >> valor)) 
+    {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Entrada invalida. " << mensaje;
@@ -26,10 +28,12 @@ int leerEntero(const string& mensaje) {
 }
 
 
-double leerDouble(const string& mensaje) {
+double leerDouble(const string& mensaje) 
+{
     double valor;
     cout << mensaje;
-    while (!(cin >> valor) || valor < 0) {
+    while (!(cin >> valor) || valor < 0) 
+    {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Entrada invalida. " << mensaje;
@@ -43,41 +47,48 @@ double leerDouble(const string& mensaje) {
 // ============================================================
 
 void agregarProducto(ArregloProductos& productos, ArbolProductos& arbol,
-    PilaHistorial& historial) {
+    PilaHistorial& historial) 
+{
     Producto p;
 
     p.codigo = leerEntero("Codigo: ");
-    if (p.codigo <= 0) {
+    if (p.codigo <= 0) 
+    {
         cout << "El codigo debe ser mayor que cero.\n";
         return;
     }
-    if (productos.existeCodigo(p.codigo)) {
+    if (productos.existeCodigo(p.codigo)) 
+    {
         cout << "Ya existe un producto con ese codigo.\n";
         return;
     }
 
     cout << "Nombre: ";
     getline(cin, p.nombre);
-    if (p.nombre.empty()) {
+    if (p.nombre.empty()) 
+    {
         cout << "El nombre no puede estar vacio.\n";
         return;
     }
 
     cout << "Categoria: ";
     getline(cin, p.categoria);
-    if (p.categoria.empty()) {
+    if (p.categoria.empty()) 
+    {
         cout << "La categoria no puede estar vacia.\n";
         return;
     }
 
     p.precio = leerDouble("Precio: ");
-    if (p.precio <= 0) {
+    if (p.precio <= 0) 
+    {
         cout << "El precio debe ser mayor que cero.\n";
         return;
     }
 
     int disponible = leerEntero("Disponible (1 = si, 0 = no): ");
-    if (disponible != 0 && disponible != 1) {
+    if (disponible != 0 && disponible != 1) 
+    {
         cout << "Disponibilidad invalida. Use 1 o 0.\n";
         return;
     }
@@ -88,31 +99,38 @@ void agregarProducto(ArregloProductos& productos, ArbolProductos& arbol,
     historial.apilar("Producto #" + to_string(p.codigo) + " agregado");
     cout << "Producto agregado.\n";
 }
-void mostrarProductos(const ArregloProductos& productos) {
-    if (productos.obtenerCantidad() == 0) {
+void mostrarProductos(const ArregloProductos& productos) 
+{
+    if (productos.obtenerCantidad() == 0) 
+    {
         cout << "No hay productos registrados.\n";
         return;
     }
-    for (int i = 0; i < productos.obtenerCantidad(); i++) {
+    for (int i = 0; i < productos.obtenerCantidad(); i++) 
+    {
         mostrarProducto(productos.obtener(i));
     }
 }
 
-void consultarProducto(const ArregloProductos& productos) {
+void consultarProducto(const ArregloProductos& productos) 
+{
     int codigo = leerEntero("Codigo a consultar: ");
     int pos = productos.indiceDeCodigo(codigo);
     if (pos == -1) cout << "Producto no encontrado.\n";
     else mostrarProducto(productos.obtener(pos));
 }
 
-void ordenarProductos(ArregloProductos& productos) {
-    if (productos.obtenerCantidad() == 0) {
+void ordenarProductos(ArregloProductos& productos) 
+{
+    if (productos.obtenerCantidad() == 0) 
+    {
         cout << "No hay productos para ordenar.\n";
         return;
     }
     cout << "Ordenar por: 1. Codigo  2. Nombre  3. Precio\n";
     int criterio = leerEntero("Criterio: ");
-    if (criterio < 1 || criterio > 3) {
+    if (criterio < 1 || criterio > 3) 
+    {
         cout << "Criterio invalido.\n";
         return;
     }
@@ -120,26 +138,31 @@ void ordenarProductos(ArregloProductos& productos) {
     mostrarProductos(productos);
 }
 
-void buscarProducto(ArregloProductos& productos) {
+void buscarProducto(ArregloProductos& productos) 
+{
     cout << "Buscar por: 1. Codigo (secuencial)  2. Nombre (secuencial)  3. Codigo (binaria)\n";
     int tipo = leerEntero("Tipo: ");
     int pos = -1;
 
-    if (tipo == 1) {
+    if (tipo == 1) 
+    {
         pos = productos.indiceDeCodigo(leerEntero("Codigo: "));
     }
-    else if (tipo == 2) {
+    else if (tipo == 2) 
+    {
         string nombre;
         cout << "Nombre exacto: ";
         getline(cin, nombre);
         pos = productos.busquedaSecuencialPorNombre(nombre);
     }
-    else if (tipo == 3) {
+    else if (tipo == 3) 
+    {
         productos.ordenar(1);
         cout << "(El arreglo se ordeno por codigo para la busqueda binaria)\n";
         pos = productos.busquedaBinariaPorCodigo(leerEntero("Codigo: "));
     }
-    else {
+    else 
+    {
         cout << "Tipo invalido.\n";
         return;
     }
@@ -149,7 +172,8 @@ void buscarProducto(ArregloProductos& productos) {
 }
 
 void menuProductos(ArregloProductos& productos, ArbolProductos& arbol,
-    PilaHistorial& historial) {
+    PilaHistorial& historial) 
+{
     int opcion;
     do {
         cout << "\n=== GESTION DE PRODUCTOS ===\n"
@@ -161,7 +185,8 @@ void menuProductos(ArregloProductos& productos, ArbolProductos& arbol,
             << "0. Volver\n";
         opcion = leerEntero("Opcion: ");
 
-        switch (opcion) {
+        switch (opcion) 
+        {
         case 1: agregarProducto(productos, arbol, historial); break;
         case 2: mostrarProductos(productos); break;
         case 3: consultarProducto(productos); break;
@@ -180,7 +205,8 @@ void menuProductos(ArregloProductos& productos, ArbolProductos& arbol,
 void registrarPedido(ArregloProductos& productos, ColaPedidos& pendientes,
     ArregloPedidos& registro, PilaHistorial& historial,
     int& siguienteNumero) {
-    if (productos.obtenerCantidad() == 0) {
+    if (productos.obtenerCantidad() == 0) 
+    {
         cout << "Primero debe registrar productos.\n";
         return;
     }
@@ -188,26 +214,30 @@ void registrarPedido(ArregloProductos& productos, ColaPedidos& pendientes,
     Pedido pedido;
     cout << "Nombre del cliente: ";
     getline(cin, pedido.cliente);
-    if (pedido.cliente.empty()) {
+    if (pedido.cliente.empty()) 
+    {
         cout << "El nombre no puede estar vacio.\n";
         return;
     }
 
     int codigo = leerEntero("Codigo del producto: ");
     int pos = productos.indiceDeCodigo(codigo);
-    if (pos == -1) {
+    if (pos == -1) 
+    {
         cout << "Producto no encontrado.\n";
         return;
     }
 
     const Producto& prod = productos.obtener(pos);
-    if (!prod.disponible) {
+    if (!prod.disponible) 
+    {
         cout << "El producto no esta disponible.\n";
         return;
     }
 
     int cantidad = leerEntero("Cantidad: ");
-    if (cantidad <= 0) {
+    if (cantidad <= 0) 
+    {
         cout << "La cantidad debe ser mayor que cero.\n";
         return;
     }
@@ -229,8 +259,10 @@ void registrarPedido(ArregloProductos& productos, ColaPedidos& pendientes,
     mostrarPedido(pedido);
 }
 
-void verPedidosPendientes(const ColaPedidos& pendientes) {
-    if (pendientes.estaVacia()) {
+void verPedidosPendientes(const ColaPedidos& pendientes) 
+{
+    if (pendientes.estaVacia()) 
+    {
         cout << "No hay pedidos pendientes.\n";
         return;
     }
@@ -245,9 +277,11 @@ void verPedidosPendientes(const ColaPedidos& pendientes) {
 }
 
 void procesarPedido(ColaPedidos& pendientes, ListaProcesados& procesados,
-    ArregloPedidos& registro, PilaHistorial& historial) {
+    ArregloPedidos& registro, PilaHistorial& historial) 
+{
     Pedido pedido;
-    if (!pendientes.verFrente(pedido)) {
+    if (!pendientes.verFrente(pedido)) 
+    {
         cout << "No hay pedidos pendientes.\n";
         return;
     }
@@ -268,15 +302,18 @@ void procesarPedido(ColaPedidos& pendientes, ListaProcesados& procesados,
 }
 
 void cancelarPedido(ColaPedidos& pendientes, ArregloPedidos& registro,
-    PilaHistorial& historial) {
-    if (pendientes.estaVacia()) {
+    PilaHistorial& historial) 
+{
+    if (pendientes.estaVacia()) 
+    {
         cout << "No hay pedidos pendientes para cancelar.\n";
         return;
     }
 
     int numero = leerEntero("Numero del pedido a cancelar: ");
     Pedido cancelado;
-    if (!pendientes.eliminarPorNumero(numero, cancelado)) {
+    if (!pendientes.eliminarPorNumero(numero, cancelado)) 
+    {
         cout << "Ese pedido no esta pendiente (no existe o ya fue procesado).\n";
         return;
     }
@@ -286,18 +323,22 @@ void cancelarPedido(ColaPedidos& pendientes, ArregloPedidos& registro,
     cout << "Pedido #" << numero << " cancelado.\n";
 }
 
-void consultarEstado(const ArregloPedidos& registro) {
+void consultarEstado(const ArregloPedidos& registro) 
+{
     Pedido p;
-    if (registro.buscar(leerEntero("Numero de pedido: "), p)) {
+    if (registro.buscar(leerEntero("Numero de pedido: "), p)) 
+    {
         cout << "El pedido #" << p.numero << " esta: " << p.estado << endl;
     }
-    else {
+    else 
+    {
         cout << "Pedido no encontrado.\n";
     }
 }
 
 void menuConsultarPedidos(const ArregloPedidos& registro, const ColaPedidos& pendientes,
-    const ListaProcesados& procesados) {
+    const ListaProcesados& procesados) 
+{
     int opcion;
     do {
         cout << "\n=== CONSULTAR PEDIDOS ===\n"
@@ -309,32 +350,39 @@ void menuConsultarPedidos(const ArregloPedidos& registro, const ColaPedidos& pen
             << "0. Volver\n";
         opcion = leerEntero("Opcion: ");
 
-        if (opcion == 1) {
+        if (opcion == 1) 
+        {
             if (registro.obtenerCantidad() == 0) cout << "No hay pedidos registrados.\n";
             else registro.mostrar();
         }
-        else if (opcion == 2) {
+        else if (opcion == 2) 
+        {
             Pedido p;
             if (registro.buscar(leerEntero("Numero de pedido: "), p)) mostrarPedido(p);
             else cout << "Pedido no encontrado.\n";
         }
-        else if (opcion == 3) {
+        else if (opcion == 3) 
+        {
             consultarEstado(registro);
         }
-        else if (opcion == 4) {
+        else if (opcion == 4) 
+        {
             if (procesados.estaVacia()) cout << "No hay pedidos procesados.\n";
             else procesados.mostrar();
         }
-        else if (opcion == 5) {
+        else if (opcion == 5) 
+        {
             verPedidosPendientes(pendientes);
         }
-        else if (opcion != 0) {
+        else if (opcion != 0) 
+        {
             cout << "Opcion invalida.\n";
         }
     } while (opcion != 0);
 }
 
-void menuPedidosProcesados(ListaProcesados& procesados, PilaHistorial& historial) {
+void menuPedidosProcesados(ListaProcesados& procesados, PilaHistorial& historial) 
+{
     int opcion;
     do {
         cout << "\n=== PEDIDOS PROCESADOS ===\n"
@@ -344,26 +392,32 @@ void menuPedidosProcesados(ListaProcesados& procesados, PilaHistorial& historial
             << "0. Volver\n";
         opcion = leerEntero("Opcion: ");
 
-        if (opcion == 1) {
+        if (opcion == 1) 
+        {
             if (procesados.estaVacia()) cout << "No hay pedidos procesados.\n";
             else procesados.mostrar();
         }
-        else if (opcion == 2) {
+        else if (opcion == 2) 
+        {
             Pedido p;
             if (procesados.buscar(leerEntero("Numero de pedido: "), p)) mostrarPedido(p);
             else cout << "Pedido no encontrado.\n";
         }
-        else if (opcion == 3) {
+        else if (opcion == 3) 
+        {
             int numero = leerEntero("Numero de pedido a eliminar: ");
-            if (procesados.eliminar(numero)) {
+            if (procesados.eliminar(numero)) 
+            {
                 historial.apilar("Pedido #" + to_string(numero) + " eliminado");
                 cout << "Pedido eliminado.\n";
             }
-            else {
+            else 
+            {
                 cout << "Pedido no encontrado.\n";
             }
         }
-        else if (opcion != 0) {
+        else if (opcion != 0) 
+        {
             cout << "Opcion invalida.\n";
         }
     } while (opcion != 0);
@@ -373,8 +427,10 @@ void menuPedidosProcesados(ListaProcesados& procesados, PilaHistorial& historial
 // Historial (pila LIFO) y arbol de productos (BST)
 // ============================================================
 
-void mostrarHistorial(const PilaHistorial& historial) {
-    if (historial.estaVacia()) {
+void mostrarHistorial(const PilaHistorial& historial) 
+{
+    if (historial.estaVacia()) 
+    {
         cout << "No hay operaciones registradas.\n";
         return;
     }
@@ -382,9 +438,11 @@ void mostrarHistorial(const PilaHistorial& historial) {
     historial.mostrar();
 }
 
-void menuArbol(const ArbolProductos& arbol) {
+void menuArbol(const ArbolProductos& arbol) 
+{
     int opcion;
-    do {
+    do 
+    {
         cout << "\n=== ARBOL DE PRODUCTOS ===\n"
             << "1. Buscar producto por codigo\n"
             << "2. Recorrido inorden\n"
@@ -393,29 +451,35 @@ void menuArbol(const ArbolProductos& arbol) {
             << "0. Volver\n";
         opcion = leerEntero("Opcion: ");
 
-        if (opcion >= 1 && opcion <= 4 && arbol.estaVacio()) {
+        if (opcion >= 1 && opcion <= 4 && arbol.estaVacio()) 
+        {
             cout << "El arbol esta vacio.\n";
             continue;
         }
 
-        if (opcion == 1) {
+        if (opcion == 1) 
+        {
             Producto p;
             if (arbol.buscar(leerEntero("Codigo: "), p)) mostrarProducto(p);
             else cout << "Producto no encontrado.\n";
         }
-        else if (opcion == 2) {
+        else if (opcion == 2) 
+        {
             cout << "Inorden (ordenado por codigo):\n";
             arbol.inorden();
         }
-        else if (opcion == 3) {
+        else if (opcion == 3) 
+        {
             cout << "Preorden:\n";
             arbol.preorden();
         }
-        else if (opcion == 4) {
+        else if (opcion == 4) 
+        {
             cout << "Postorden:\n";
             arbol.postorden();
         }
-        else if (opcion != 0) {
+        else if (opcion != 0) 
+        {
             cout << "Opcion invalida.\n";
         }
     } while (opcion != 0);
@@ -425,7 +489,8 @@ void menuArbol(const ArbolProductos& arbol) {
 // Programa principal
 // ============================================================
 
-int main() {
+int main() 
+{
     ArregloProductos productos;   
     ArbolProductos arbol;        
     ArregloPedidos registro;      
@@ -435,7 +500,8 @@ int main() {
     int siguienteNumero = 1;
     int opcion;
 
-    do {
+    do 
+    {
         cout << "\n========================================\n"
             << "     SISTEMA DE GESTION DE CAFETERIA\n"
             << "========================================\n"
@@ -451,7 +517,8 @@ int main() {
             << "10. Salir\n";
         opcion = leerEntero("Seleccione una opcion: ");
 
-        switch (opcion) {
+        switch (opcion) 
+        {
         case 1: menuProductos(productos, arbol, historial); break;
         case 2: registrarPedido(productos, pendientes, registro, historial, siguienteNumero); break;
         case 3: verPedidosPendientes(pendientes); break;
